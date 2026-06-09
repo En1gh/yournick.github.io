@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Балакин Станислав | студент</title>
+  <style>
+    /* ---------- ГЛОБАЛЬНЫЕ СТИЛИ И ПЕРЕМЕННЫЕ ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-page: #f9fafc;
+      --card-bg: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border-light: #e5e7eb;
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 20px 25px -12px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* контейнер с сеткой / отступами */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* секции — общий стиль */
+    section {
+      background: var(--card-bg);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border: 1px solid var(--border-light);
+    }
+
+    section:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    /* заголовки секций */
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      border-left: 5px solid var(--accent);
+      padding-left: 1rem;
+      margin-bottom: 1.75rem;
+      color: var(--text-primary);
+    }
+
+    /* общие кнопки */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      background: none;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: white;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(59,130,246,0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background-color: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    /* ---------- ПРОФИЛЬ (HERO) ---------- */
+    .profile {
+      text-align: center;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(145deg, var(--accent), #60a5fa);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 15px 30px -12px rgba(59,130,246,0.3);
+    }
+
+    .avatar span {
+      font-size: 3.2rem;
+      font-weight: 500;
+      color: white;
+    }
+
+    .profile h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile .job-tag {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 500;
+      background: #eef2ff;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+    }
+
+    .profile .bio {
+      max-width: 650px;
+      margin: 1rem auto 0;
+      color: var(--text-secondary);
+    }
+
+    /* ---------- ОПЫТ РАБОТЫ ---------- */
+    .job-item {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 1.5rem;
+    }
+
+    .job-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .job-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+    }
+
+    .job-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .job-company {
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .job-date {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      background: #f3f4f6;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+    }
+
+    .job-desc {
+      margin-top: 0.75rem;
+      color: var(--text-secondary);
+      padding-left: 0.5rem;
+      border-left: 2px solid var(--border-light);
+    }
+
+    /* ---------- ОБРАЗОВАНИЕ (GRID) ---------- */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: #f9fafb;
+      padding: 1.2rem 1.5rem;
+      border-radius: 1.25rem;
+      transition: var(--transition);
+      border: 1px solid var(--border-light);
+    }
+
+    .edu-card:hover {
+      transform: translateY(-4px);
+      background: white;
+      border-color: var(--accent);
+    }
+
+    .edu-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .edu-card .specialty {
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0.3rem 0;
+    }
+
+    .edu-card .year {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* ---------- НАВЫКИ (ТЕХНИЧЕСКИЕ + МЯГКИЕ) ---------- */
+    .skills-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .skill-category {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .skill-category h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .skill-badge {
+      background: #eef2ff;
+      color: #1e40af;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .skill-badge:hover {
+      background: var(--accent);
+      color: white;
+      transform: scale(1.02);
+    }
+
+    /* ---------- КОНТАКТНАЯ ФОРМА ---------- */
+    .contact-form {
+      background: var(--card-bg);
+    }
+
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-light);
+      border-radius: 1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      background: #fff;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    .form-success {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 0.8rem;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    button[type="submit"] {
+      background-color: var(--accent);
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* footer */
+    .footer-note {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border-light);
+      padding-top: 2rem;
+    }
+
+    /* ---------- АНИМАЦИИ ПРИ ПРОКРУТКЕ ---------- */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .fade-up.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Адаптивность: планшеты и мобильные */
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+      section {
+        padding: 1.5rem;
+        margin-bottom: 1.8rem;
+      }
+      .section-title {
+        font-size: 1.5rem;
+      }
+      .job-header {
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      .profile h1 {
+        font-size: 1.8rem;
+      }
+      .btn-group {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .skills-wrapper {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .avatar {
+        width: 90px;
+        height: 90px;
+      }
+      .avatar span {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Секция: Краткая информация -->
+  <section class="profile fade-up" id="profile">
+    <div class="avatar">
+      <span>СБ</span>
+    </div>
+    <h1>Станислав Балакин</h1>
+    <div class="job-tag">Студент</div>
+    <p class="bio">
+      Обучаюсь на направлении "Автоматизация технологических процессов и производств". Изучаю языки C++ и C#. 
+      Люблю работать с текстовыми документами и таблицами.
+    </p>
+    <div class="btn-group">
+      <!-- Кнопка "Скачать резюме" (псевдо-ссылка-заглушка PDF) -->
+      <button class="btn btn-primary" id="downloadPdfBtn">📄 Скачать резюме</button>
+      <!-- Кнопка "Связаться со мной" => плавный скролл к форме -->
+      <button class="btn btn-outline" id="contactScrollBtn">✉️ Связаться со мной</button>
+    </div>
+  </section>
+
+  <!-- Опыт работы -->
+  <section class="fade-up" id="experience">
+    <h2 class="section-title">💼 Опыт работы</h2>
+    <div class="job-item">
+      <div class="job-header">
+        <div><span class="job-title">Оператор ЧПУ станка</span> <span class="job-company">· Завод "Никбоор"</span></div>
+        <div class="job-date">2024 — 2025</div>
+      </div>
+      <div class="job-desc">
+        Подготовка станка и установка заготовок, запуск и контроль выполнения программ (обработка деталей), 
+        мониторинг работы систем ЧПУ, а также первичный контроль качества продукции.
+      </div>
+    </div>
+    <div class="job-item">
+      <div class="job-header">
+        <div><span class="job-title">Преподаватель школы барабанов</span> <span class="job-company">· Не школа барабанов</span></div>
+        <div class="job-date">2022 — 2023</div>
+      </div>
+      <div class="job-desc">
+        Проведение пробных и индивидуальных занятий. Проведение рекламных мероприятий. Подготовка и проведение отчетных концертов.
+      </div>
+    </div>
+  </section>
+
+  <!-- Образование (университет + курсы) -->
+  <section class="fade-up" id="education">
+    <h2 class="section-title">🎓 Образование</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>МГТУ "СТАНКИН", Москва</h3>
+        <div class="specialty">Автоматизация тех. процессов и производств, бакалавр</div>
+        <div class="year">2022 - настоящее время</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Навыки (hard & soft) -->
+  <section class="fade-up" id="skills">
+    <h2 class="section-title">🧰 Навыки</h2>
+    <div class="skills-wrapper">
+      <div class="skill-category">
+        <h3>⚙️ Технические</h3>
+        <div class="skill-list">
+          <span class="skill-badge">HTML5/CSS3</span>
+          <span class="skill-badge">Git & GitHub</span>
+          <span class="skill-badge">C++/C#</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>🤝 Гибкие навыки</h3>
+        <div class="skill-list">
+          <span class="skill-badge">Командная работа</span>
+          <span class="skill-badge">Коммуникабельность</span>
+          <span class="skill-badge">Критическое мышление</span>
+          <span class="skill-badge">Наставничество</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форма обратной связи (контактная форма) с валидацией -->
+  <section class="contact-form fade-up" id="contact">
+    <h2 class="section-title">📬 Напишите мне</h2>
+    <div id="formMessageArea"></div>
+    <form id="feedbackForm">
+      <div class="form-group">
+        <label for="name">Имя <span style="color:#dc2626">*</span></label>
+        <input type="text" id="name" name="name" placeholder="Станислав" autocomplete="name">
+        <div class="error-msg" id="nameError"></div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email <span style="color:#dc2626">*</span></label>
+        <input type="email" id="email" name="email" placeholder="example@example.com" autocomplete="email">
+        <div class="error-msg" id="emailError"></div>
+      </div>
+      <div class="form-group">
+        <label for="message">Сообщение <span style="color:#dc2626">*</span></label>
+        <textarea id="message" name="message" placeholder="Расскажите о вашем проекте или предложении..."></textarea>
+        <div class="error-msg" id="messageError"></div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">📨 Отправить сообщение</button>
+    </form>
+    <p style="font-size:0.75rem; margin-top:1rem; text-align:center; color:#6b7280;">Демо-форма с валидацией — данные не уходят на сервер</p>
+  </section>
+
+  <footer class="footer-note">
+    <p>Станислав Балакин · резюме · 2026 · Плавные анимации и адаптив</p>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // 1. Анимация появления секций при прокрутке (intersection observer)
+    const fadeElements = document.querySelectorAll('.fade-up');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('appear');
+          // можно продолжить наблюдение необязательно, но оставим, чтобы не мешать
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+    
+    fadeElements.forEach(el => observer.observe(el));
+    
+    // принудительно проверим один раз для уже видимых элементов (например при быстрой загрузке)
+    window.addEventListener('load', () => {
+      fadeElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('appear');
+        }
+      });
+    });
+    
+    // 2. КНОПКА "СКАЧАТЬ РЕЗЮМЕ" (псевдо-заглушка PDF)
+    const downloadBtn = document.getElementById('downloadPdfBtn');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', () => {
+        // создаём имитацию скачивания PDF-файла (заглушка: текстовый блоб либо информационное уведомление)
+        // Стилизация современная, выводим уведомление/alert с сообщением, что PDF генерируется.
+        // Для соответствия "псевдо-ссылка или заглушка" используем alert, но лучше показывать тост.
+        // Однако для полноценного user experience можно создать временный блок имитации.
+        const isConfirm = confirm("В демо-версии PDF-файл генерируется по шаблону. Скачать образец резюме? (заглушка)");
+        if (isConfirm) {
+          // Создаём "виртуальный" PDF через dataURL? лучше просто показать сообщение 
+          // и предложить "сохранить" текстовую версию. Но создадим текстовый файл .md или предложим ссылку.
+          // Для убедительности создадим и скачаем .txt файл, который имитирует "Резюме.pdf"
+          const dummyContent = `Имя: Алексей Смирнов\nДолжность: Frontend-разработчик\nОпыт: 4+ года\nНавыки: React, JS, TS, HTML/CSS\nEmail: a.smirnov@example.com\nТелефон: +7 (999) 123-45-67\n\nЭто демонстрационный PDF-файл резюме. В реальном проекте здесь был бы сгенерирован PDF-документ.`;
+          const blob = new Blob([dummyContent], {type: 'application/pdf'}); // application/pdf не настоящий, но браузер попытается
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Resume_Alexey_Smirnov.pdf';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+      });
+    }
+    
+    // 3. Кнопка "Связаться со мной" — плавный скролл к контактной форме (секция #contact)
+    const contactScrollBtn = document.getElementById('contactScrollBtn');
+    if (contactScrollBtn) {
+      contactScrollBtn.addEventListener('click', () => {
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // добавим легкое выделение формы для акцента
+          contactSection.style.transition = 'box-shadow 0.3s';
+          contactSection.style.boxShadow = '0 0 0 3px #3b82f6';
+          setTimeout(() => {
+            contactSection.style.boxShadow = '';
+          }, 1000);
+        }
+      });
+    }
+    
+    // 4. ФОРМА ОБРАТНОЙ СВЯЗИ – базовая валидация JS
+    const form = document.getElementById('feedbackForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const messageError = document.getElementById('messageError');
+    const formMessageArea = document.getElementById('formMessageArea');
+    
+    // вспомогательная функция очистки предыдущих ошибок
+    function clearErrors() {
+      nameError.innerText = '';
+      emailError.innerText = '';
+      messageError.innerText = '';
+      const successDiv = document.querySelector('.form-success');
+      if (successDiv) successDiv.remove();
+    }
+    
+    function showSuccessMessage(msg) {
+      const successDiv = document.createElement('div');
+      successDiv.className = 'form-success';
+      successDiv.innerText = msg || '✅ Сообщение успешно отправлено (демо). Спасибо!';
+      formMessageArea.innerHTML = '';
+      formMessageArea.appendChild(successDiv);
+      setTimeout(() => {
+        successDiv.style.opacity = '0';
+        setTimeout(() => successDiv.remove(), 500);
+      }, 4000);
+    }
+    
+    function validateForm() {
+      let isValid = true;
+      clearErrors();
+      
+      const nameVal = nameInput.value.trim();
+      if (nameVal === '') {
+        nameError.innerText = 'Пожалуйста, укажите ваше имя.';
+        isValid = false;
+      } else if (nameVal.length < 2) {
+        nameError.innerText = 'Имя должно содержать минимум 2 символа.';
+        isValid = false;
+      }
+      
+      const emailVal = emailInput.value.trim();
+      const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+      if (emailVal === '') {
+        emailError.innerText = 'Введите email для обратной связи.';
+        isValid = false;
+      } else if (!emailPattern.test(emailVal)) {
+        emailError.innerText = 'Введите корректный email (например, name@domain.com)';
+        isValid = false;
+      }
+      
+      const msgVal = messageInput.value.trim();
+      if (msgVal === '') {
+        messageError.innerText = 'Напишите ваше сообщение.';
+        isValid = false;
+      } else if (msgVal.length < 5) {
+        messageError.innerText = 'Сообщение должно содержать минимум 5 символов.';
+        isValid = false;
+      }
+      
+      return isValid;
+    }
+    
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (validateForm()) {
+          // Валидация пройдена — выводим успешное уведомление и опционально чистим форму
+          showSuccessMessage('🎉 Ура! Форма валидна. В реальном проекте тут был бы отправлен запрос на сервер.');
+          // По желанию очистим поля формы после успеха
+          nameInput.value = '';
+          emailInput.value = '';
+          messageInput.value = '';
+          // очистим ещё зону ошибок, если вдруг
+          clearErrors();
+        } else {
+          // скроллим к первому полю с ошибкой (дополнительный UX)
+          const firstErrorField = document.querySelector('.error-msg:not(:empty)');
+          if (firstErrorField) {
+            firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+    }
+    
+    // дополнительная "живая" валидация по мере ввода (опционально)
+    [nameInput, emailInput, messageInput].forEach(input => {
+      if (input) {
+        input.addEventListener('input', function() {
+          // скрыть ошибку конкретного поля при вводе
+          const errorId = this.id + 'Error';
+          const errorEl = document.getElementById(errorId);
+          if (errorEl && errorEl.innerText !== '') {
+            errorEl.innerText = '';
+          }
+        });
+      }
+    });
+    
+  })();
+</script>
+</body>
+</html>
